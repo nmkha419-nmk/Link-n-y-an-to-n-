@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>link an toàn</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 80px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 25px;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+    #yesBtn {
+      font-size: 22px;
+    }
+    #cuteImg {
+      display: none;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 id="question">Bạn có muốn tôi tặng quà Valentine khum? </h1>
+
+  <button id="yesBtn">Có </button>
+  <button id="noBtn">Không 🥲</button>
+
+  <div>
+
+<script>
+  let scale = 1;
+  let messages = [
+    "Không mà 😢",
+    "Nghĩ lại đi mà 🥺",
+    "Buồn lắm đó 😭",
+    "Đừng màaaa 😞",
+    "Xin đó 😖"
+  ];
+  let index = 0;
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const img = document.getElementById("cuteImg");
+  const question = document.getElementById("question");
+
+  noBtn.onclick = function () {
+    scale += 0.4;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    noBtn.innerText = messages[index % messages.length];
+    index++;
+
+    if (scale > 3) {
+      yesBtn.style.position = "fixed";
+      yesBtn.style.top = "50%";
+      yesBtn.style.left = "50%";
+      yesBtn.style.transform =
+        `translate(-50%, -50%) scale(${scale})`;
+    }
+  };
+
+  yesBtn.onclick = function () {
+    question.innerText = "Biết màaa 😳";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+  };
+</script>
+</body>
+</html>
